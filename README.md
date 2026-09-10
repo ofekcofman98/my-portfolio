@@ -7,15 +7,16 @@ A modern, professional, and responsive one-page portfolio website built with Nex
 - **Hero Section**: Eye-catching introduction with call-to-action buttons
 - **About Me**: Professional bio and background
 - **Tech Stack**: Interactive grid showcasing skills and technologies
-- **Projects**: Featured projects with descriptions and links
-- **Experience & Education**: Timeline view of career progression
+- **Projects**: Featured projects (with a compact "more projects" row) and playable/demo links
+- **Experience & Education**: Shared timeline component
 - **Contact Section**: Easy access to social links and email
-- **Dark Mode**: Minimalist dark theme by default
-- **Smooth Animations**: Framer Motion powered transitions and hover effects
+- **Mobile Navigation**: Hamburger menu on small screens
+- **Dark Theme**: Token-based palette (see `tailwind.config.ts` / `app/globals.css`)
+- **Smooth Animations**: Framer Motion powered transitions and hover effects, respecting `prefers-reduced-motion`
 
 ## Tech Stack
 
-- Next.js 14
+- Next.js 14 (App Router)
 - React 18
 - TypeScript
 - Tailwind CSS
@@ -41,11 +42,16 @@ npm run dev
 ```
 personal-website/
 ├── app/
-│   ├── globals.css      # Global styles and Tailwind imports
-│   ├── layout.tsx       # Root layout component
-│   └── page.tsx         # Main portfolio page
-├── assets/
-│   └── Ofek-Cofman-CV.pdf  # CV file for download
+│   ├── globals.css              # Global styles, color tokens, Tailwind imports
+│   ├── layout.tsx                # Root layout + SEO/OG metadata
+│   └── page.tsx                  # Main portfolio page
+├── public/assets/
+│   ├── Ofek-Cofman-CV.pdf         # CV file for download
+│   └── Profile.jpg
+├── src/
+│   ├── components/portfolio/     # Section components (Hero, About, Projects, Timeline, ...)
+│   ├── data/portfolio.ts         # All page content (profile, tech stack, projects, experience, education)
+│   └── types/portfolio.ts        # Shared content types
 ├── package.json
 ├── tailwind.config.ts
 ├── tsconfig.json
@@ -54,13 +60,13 @@ personal-website/
 
 ## Customization
 
-The portfolio is designed to be easily customizable:
+The portfolio is designed to be easily customizable — all content lives in one typed data file:
 
-- **Personal Information**: Edit the content in `app/page.tsx`
-- **Projects**: Update the `projects` array in `app/page.tsx`
-- **Tech Stack**: Modify the `techStack` array in `app/page.tsx`
-- **Experience**: Update the `experience` array in `app/page.tsx`
-- **Styling**: Adjust colors and styles in `app/globals.css` and `tailwind.config.ts`
+- **Personal Information**: Edit `profile` in `src/data/portfolio.ts`
+- **Projects**: Update the `projects` array in `src/data/portfolio.ts` (`featured: true` shows a full card; `false` shows a compact link in "More projects")
+- **Tech Stack**: Modify `techStackByCategory` in `src/data/portfolio.ts`
+- **Experience / Education**: Update the `experience` / `education` arrays in `src/data/portfolio.ts`
+- **Styling**: Adjust color tokens in `app/globals.css` (CSS variables) and `tailwind.config.ts`
 
 ## Build for Production
 
@@ -72,4 +78,3 @@ npm start
 ## License
 
 Personal project - All rights reserved.
-

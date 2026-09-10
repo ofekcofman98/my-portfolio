@@ -30,10 +30,15 @@ export const TechLogo = ({ name }: TechLogoProps) => {
     "Node.js": { icon: "nodedotjs", color: "#339933" },
     "Next.js": { icon: "nextdotjs", color: "#ffffff" },
     "CSS": { icon: "css3", color: "#1572B6" },
-    "LLM APIs": { icon: "claude", color: "#ff7043" },
-    "AI Workflows": { icon: "cursor", color: "#ffffff" },
+    "LLM Agents": { icon: "claude", color: "#ff7043" },
+    "Claude API": { icon: "claude", color: "#ff7043" },
+    "Claude Code": { icon: "claude", color: "#ff7043" },
+    "Function Calling": { icon: "json", color: "#ffffff" },
+    "Structured Outputs": { icon: "json", color: "#ffffff" },
+    "Vector Search": { icon: "postgresql", color: "#336791", useIcon: true },
     "Prompt Engineering": { icon: "googlegemini", color: "#ffffff" },
     "OpenAI": { icon: "openai", color: "#ffffff" },
+    "SQL Server": { icon: "postgresql", color: "#336791", useIcon: true },
     "API": { icon: "fastapi", color: "#009688" },
   };
 

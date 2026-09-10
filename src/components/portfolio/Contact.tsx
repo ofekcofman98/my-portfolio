@@ -23,9 +23,9 @@ export const Contact = () => {
           </motion.h2>
           <motion.p
             variants={fadeInUp}
-            className="text-gray-400 mb-12 text-lg"
+            className="text-muted mb-12 text-lg"
           >
-            I'm always open to discussing new opportunities and interesting projects.
+            I&apos;m always open to discussing new opportunities and interesting projects.
           </motion.p>
           <motion.div
             variants={fadeInUp}
@@ -33,7 +33,7 @@ export const Contact = () => {
           >
             <a
               href="mailto:Ofekcofman98@gmail.com"
-              className="flex items-center gap-3 px-6 py-3 bg-[#252a2f] rounded-lg hover:bg-[#3a3f44] transition-all duration-300 border border-[#3a3f44] hover:border-[#4a4f54] group"
+              className="flex items-center gap-3 px-6 py-3 bg-surface-card rounded-lg hover:bg-line-subtle transition-all duration-300 border border-line-subtle hover:border-line-strong group"
             >
               <Mail className="w-5 h-5 group-hover:scale-110 transition-transform" />
               <span>Email</span>
@@ -42,7 +42,7 @@ export const Contact = () => {
               href="https://linkedin.com/in/ofek-cofman"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 px-6 py-3 bg-[#252a2f] rounded-lg hover:bg-[#3a3f44] transition-all duration-300 border border-[#3a3f44] hover:border-[#4a4f54] group"
+              className="flex items-center gap-3 px-6 py-3 bg-surface-card rounded-lg hover:bg-line-subtle transition-all duration-300 border border-line-subtle hover:border-line-strong group"
             >
               <Linkedin className="w-5 h-5 group-hover:scale-110 transition-transform" />
               <span>LinkedIn</span>
@@ -51,7 +51,7 @@ export const Contact = () => {
               href="https://github.com/ofekcofman98"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 px-6 py-3 bg-[#252a2f] rounded-lg hover:bg-[#3a3f44] transition-all duration-300 border border-[#3a3f44] hover:border-[#4a4f54] group"
+              className="flex items-center gap-3 px-6 py-3 bg-surface-card rounded-lg hover:bg-line-subtle transition-all duration-300 border border-line-subtle hover:border-line-strong group"
             >
               <Github className="w-5 h-5 group-hover:scale-110 transition-transform" />
               <span>GitHub</span>

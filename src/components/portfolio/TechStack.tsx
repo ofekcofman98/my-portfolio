@@ -6,7 +6,7 @@ import { TechLogo } from "./TechLogo";
 
 export const TechStack = () => {
   return (
-    <section id="tech" className="py-20 px-4 sm:px-6 lg:px-8 bg-[#1a1f24]">
+    <section id="tech" className="py-20 px-4 sm:px-6 lg:px-8 bg-surface-raised">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial="initial"
@@ -29,21 +29,21 @@ export const TechStack = () => {
                 key={category}
                 variants={fadeInUp}
                 whileHover={{ y: -5 }}
-                className="bg-[#252a2f] p-6 rounded-lg border border-[#3a3f44] hover:border-[#4a4f54] transition-all duration-300"
+                className="bg-surface-card p-6 rounded-lg border border-line-subtle hover:border-line-strong transition-all duration-300"
               >
-                <h3 className="text-xl font-semibold mb-4 text-gray-300 border-b border-[#3a3f44] pb-3">
+                <h3 className="text-xl font-semibold mb-4 text-muted border-b border-line-subtle pb-3">
                   {category}
                 </h3>
                 <div className="grid grid-cols-3 gap-3">
                   {techs.map((tech) => (
                     <div
                       key={tech.name}
-                      className="flex flex-col items-center justify-center p-3 rounded-lg bg-[#1a1f24] hover:bg-[#2a2f34] transition-colors group"
+                      className="flex flex-col items-center justify-center p-3 rounded-lg bg-surface-raised hover:bg-surface-raised transition-colors group"
                     >
                       <div className="mb-2 flex items-center justify-center h-8">
                         <TechLogo name={tech.icon} />
                       </div>
-                      <span className="text-xs font-medium text-center text-gray-400 group-hover:text-white transition-colors">
+                      <span className="text-xs font-medium text-center text-muted group-hover:text-foreground transition-colors">
                         {tech.name}
                       </span>
                     </div>

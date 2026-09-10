@@ -3,8 +3,40 @@
 @tailwind utilities;
 
 :root {
-  --background: #0a0a0a;
-  --foreground: #ededed;
+  --background: #f7f7f8;
+  --foreground: #14181c;
+  --muted: #5b6470;
+  --surface-base: #f7f7f8;
+  --surface-raised: #eef0f2;
+  --surface-card: #ffffff;
+  --line-subtle: #dcdfe3;
+  --line-strong: #c3c7cc;
+}
+
+/* Dark theme: system preference (no explicit choice saved) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: #0f1419;
+    --foreground: #e8e8e8;
+    --muted: #9aa1a8;
+    --surface-base: #0f1419;
+    --surface-raised: #1a1f24;
+    --surface-card: #252a2f;
+    --line-subtle: #3a3f44;
+    --line-strong: #4a4f54;
+  }
+}
+
+/* Dark theme: explicit user choice (wins over system in both directions) */
+:root[data-theme="dark"] {
+  --background: #0f1419;
+  --foreground: #e8e8e8;
+  --muted: #9aa1a8;
+  --surface-base: #0f1419;
+  --surface-raised: #1a1f24;
+  --surface-card: #252a2f;
+  --line-subtle: #3a3f44;
+  --line-strong: #4a4f54;
 }
 
 * {
@@ -25,6 +57,26 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Visible focus ring for keyboard navigation */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Custom scrollbar */
@@ -33,15 +85,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #1a1a1a;
+  background: var(--surface-raised);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #333;
+  background: var(--line-strong);
   border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #444;
+  background: var(--muted);
 }
-

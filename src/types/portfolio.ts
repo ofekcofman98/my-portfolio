@@ -1,3 +1,10 @@
+export interface Profile {
+  name: string;
+  title: string;
+  tagline: string;
+  summary: string[];
+}
+
 export interface TechItem {
   name: string;
   icon: string;
@@ -7,19 +14,30 @@ export interface TechStackCategory {
   [category: string]: TechItem[];
 }
 
+export interface CaseStudy {
+  problem: string;
+  approach: string[];
+  decisions: string[];
+  note?: string;
+}
+
 export interface Project {
   title: string;
+  slug?: string;
   description: string;
   bullets?: string[];
   tech: string[];
+  featured?: boolean;
   github?: string;
   githubClient?: string;
   githubBackend?: string;
   githubFrontend?: string;
   demo?: string | null;
   embedUrl?: string;
+  videoEmbedUrl?: string;
   gameUrl?: string;
   youtubeUrl?: string;
+  caseStudy?: CaseStudy;
 }
 
 export interface Experience {
