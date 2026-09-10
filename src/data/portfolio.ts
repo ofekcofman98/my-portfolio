@@ -38,7 +38,9 @@ export const techStackByCategory: TechStackCategory = {
   Backend: [
     { name: "Node.js", icon: "Node.js" },
     { name: "REST APIs", icon: "API" },
-    { name: "ASP.NET Core", icon: "ASP.NET Core" }
+    { name: "ASP.NET Core", icon: "ASP.NET Core" },
+    { name: "RabbitMQ", icon: "RabbitMQ" },
+    { name: "Kafka", icon: "Kafka" },
   ],
   Database: [
     { name: "PostgreSQL", icon: "PostgreSQL" },

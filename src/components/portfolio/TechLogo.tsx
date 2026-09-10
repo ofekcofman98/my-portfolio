@@ -1,16 +1,19 @@
 "use client";
 
-import { Database } from "lucide-react";
+import { Database, Bot, FunctionSquare, Braces, SearchCode, MessagesSquare, type LucideIcon } from "lucide-react";
 
 interface TechLogoProps {
   name: string;
 }
 
+// Branded tech resolves to a real logo via the Iconify simple-icons set.
+// Conceptual/non-branded terms (agents, function calling, prompt engineering, etc.)
+// have no company logo of their own, so they render a generic lucide icon instead —
+// mapping them to an unrelated brand's logo (e.g. Postgres for "Vector Search") is misleading.
 export const TechLogo = ({ name }: TechLogoProps) => {
-  const logoMap: { [key: string]: { icon: string; color: string; useIcon?: boolean } } = {
+  const logoMap: { [key: string]: { icon: string; color: string } } = {
     "C#": { icon: "csharp", color: "#9a15c2" },
     "Python": { icon: "python", color: "#3776ab" },
-    "SQL": { icon: "postgresql", color: "#336791", useIcon: true },
     ".NET": { icon: "dotnet", color: "#512BD4" },
     "ASP.NET Core": { icon: "dotnet", color: "#512BD4" },
     "FastAPI": { icon: "fastapi", color: "#009688" },
@@ -30,25 +33,31 @@ export const TechLogo = ({ name }: TechLogoProps) => {
     "Node.js": { icon: "nodedotjs", color: "#339933" },
     "Next.js": { icon: "nextdotjs", color: "#ffffff" },
     "CSS": { icon: "css3", color: "#1572B6" },
-    "LLM Agents": { icon: "claude", color: "#ff7043" },
     "Claude API": { icon: "claude", color: "#ff7043" },
     "Claude Code": { icon: "claude", color: "#ff7043" },
-    "Function Calling": { icon: "json", color: "#ffffff" },
-    "Structured Outputs": { icon: "json", color: "#ffffff" },
-    "Vector Search": { icon: "postgresql", color: "#336791", useIcon: true },
-    "Prompt Engineering": { icon: "googlegemini", color: "#ffffff" },
     "OpenAI": { icon: "openai", color: "#ffffff" },
-    "SQL Server": { icon: "postgresql", color: "#336791", useIcon: true },
+    "SQL Server": { icon: "microsoftsqlserver", color: "#CC2927" },
     "API": { icon: "fastapi", color: "#009688" },
   };
 
-  const tech = logoMap[name] || { icon: "github", color: "#ffffff" };
-  
-  // Use Database icon for SQL
-  if (tech.useIcon && name === "SQL") {
-    return <Database className="w-8 h-8" style={{ color: tech.color }} />;
+  // Conceptual terms with no real brand logo — use a generic lucide icon instead.
+  const conceptIconMap: { [key: string]: { icon: LucideIcon; color: string } } = {
+    "SQL": { icon: Database, color: "#336791" },
+    "LLM Agents": { icon: Bot, color: "#ff7043" },
+    "Function Calling": { icon: FunctionSquare, color: "#3178C6" },
+    "Structured Outputs": { icon: Braces, color: "#3178C6" },
+    "Vector Search": { icon: SearchCode, color: "#3ECF8E" },
+    "Prompt Engineering": { icon: MessagesSquare, color: "#ff7043" },
+  };
+
+  const concept = conceptIconMap[name];
+  if (concept) {
+    const Icon = concept.icon;
+    return <Icon className="w-8 h-8" style={{ color: concept.color }} />;
   }
-  
+
+  const tech = logoMap[name] || { icon: "github", color: "#ffffff" };
+
   // Using Iconify API for colored logos
   const iconUrl = `https://api.iconify.design/simple-icons:${tech.icon}.svg?color=${encodeURIComponent(tech.color)}`;
 
