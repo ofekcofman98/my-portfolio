@@ -106,6 +106,9 @@ const evidence: Record<string, [SourceId, string][]> = {
     ["event-driven-data-platform", "Containerized services run together with Docker Compose."],
     ["sql-detective", "Containerized backend."],
   ],
+  "GCP": [
+    ["eye-level-ai", "Google Places API for the WhatsApp assistant, with API key restrictions and a daily quota."],
+  ],
   "GitHub Actions": [["eye-level-ai", "CI checks that block hard-coded colors and verify contrast."]],
   "Git": [
     ["eye-level-ai", "Daily team work through pull requests and code review."],

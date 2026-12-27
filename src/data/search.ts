@@ -40,6 +40,7 @@ const aliases: Record<string, string> = {
   "Claude API": "ai llm anthropic",
   "OpenAI API": "ai llm gpt",
   "GitHub Actions": "ci cd",
+  "GCP": "google cloud platform",
 };
 
 const techLines = (id: SourceId) =>
