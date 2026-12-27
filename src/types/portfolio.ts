@@ -33,14 +33,14 @@ export interface Project {
   githubBackend?: string;
   githubFrontend?: string;
   demo?: string | null;
-  embedUrl?: string;
   videoEmbedUrl?: string;
-  gameUrl?: string;
+  liveTable?: boolean;
   youtubeUrl?: string;
   caseStudy?: CaseStudy;
 }
 
 export interface Experience {
+  id: string;
   role: string;
   company: string;
   period: string;
@@ -48,6 +48,7 @@ export interface Experience {
 }
 
 export interface Education {
+  id: string;
   degree: string;
   institution: string;
   period: string;

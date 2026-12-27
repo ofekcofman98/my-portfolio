@@ -3,56 +3,65 @@ import { TechStackCategory, Project, Experience, Education, AnimationVariants, P
 export const profile: Profile = {
   name: "Ofek Cofman",
   title: "AI & Full-Stack Developer",
-  tagline: "Building and shipping AI-powered products, workflows, and automations end-to-end.",
+  tagline: "Building AI-powered products end to end with Python/Django, React and TypeScript.",
   summary: [
-    "I'm an AI & Full-Stack Developer who builds and ships AI-powered products, workflows, and automations end-to-end — across frontend, backend, and data layers.",
-    "I work with LLMs, AI agents, and AI-native development tools, with a strong focus on turning ambiguous problems into working solutions.",
-    "Former Team Lead in Unit 8200, bringing ownership, analytical thinking, and an experimentation-and-execution mindset into every project.",
+    "I'm an AI & Full-Stack Developer building AI-powered products end to end with Python/Django, React and TypeScript.",
+    "I have hands-on production experience with LLM agents, third-party integrations and AI-assisted development.",
+    "Former data team lead in Unit 8200, with strong ownership from problem to shipped solution.",
   ],
 };
 
 export const techStackByCategory: TechStackCategory = {
   Languages: [
-    { name: "Typescript", icon: "Typescript" },
-    { name: "Javascript", icon: "Javascript" },
     { name: "Python", icon: "Python" },
-    { name: "C#", icon: "C#" },
+    { name: "TypeScript", icon: "TypeScript" },
+    { name: "JavaScript", icon: "JavaScript" },
     { name: "SQL", icon: "SQL" },
+    { name: "C#", icon: "C#" },
   ],
   AI: [
     { name: "LLM Agents", icon: "LLM Agents" },
-    { name: "Claude API", icon: "Claude API" },
-    { name: "OpenAI API", icon: "OpenAI" },
+    { name: "MCP", icon: "MCP" },
     { name: "Function Calling", icon: "Function Calling" },
-    { name: "Structured Outputs", icon: "Structured Outputs" },
     { name: "Vector Search", icon: "Vector Search" },
+    { name: "Speech-to-Text", icon: "Speech-to-Text" },
+    { name: "Claude API", icon: "Claude API" },
+    { name: "OpenAI API", icon: "OpenAI API" },
     { name: "Claude Code", icon: "Claude Code" },
-    { name: "Prompt Engineering", icon: "Prompt Engineering" },
+  ],
+  Backend: [
+    { name: "Django", icon: "Django" },
+    { name: "Django REST Framework", icon: "Django REST Framework" },
+    { name: "Celery", icon: "Celery" },
+    { name: "Node.js", icon: "Node.js" },
+    { name: "ASP.NET Core", icon: "ASP.NET Core" },
+    { name: "REST APIs", icon: "REST APIs" },
+    { name: "Kafka", icon: "Kafka" },
   ],
   Frontend: [
     { name: "React", icon: "React" },
     { name: "Next.js", icon: "Next.js" },
+    { name: "TanStack Query", icon: "TanStack Query" },
+    { name: "Tailwind CSS", icon: "Tailwind CSS" },
     { name: "HTML", icon: "HTML" },
     { name: "CSS", icon: "CSS" },
   ],
-  Backend: [
-    { name: "Node.js", icon: "Node.js" },
-    { name: "REST APIs", icon: "API" },
-    { name: "ASP.NET Core", icon: "ASP.NET Core" },
-    { name: "RabbitMQ", icon: "RabbitMQ" },
-    { name: "Kafka", icon: "Kafka" },
-  ],
-  Database: [
+  Databases: [
     { name: "PostgreSQL", icon: "PostgreSQL" },
+    { name: "Redis", icon: "Redis" },
     { name: "MongoDB", icon: "MongoDB" },
     { name: "SQL Server", icon: "SQL Server" },
     { name: "Supabase", icon: "Supabase" },
   ],
-  Cloud : [
-    { name: "GCP", icon: "GCP" },
+  "Testing & DevOps": [
+    { name: "pytest", icon: "pytest" },
+    { name: "Vitest", icon: "Vitest" },
+    { name: "Playwright", icon: "Playwright" },
     { name: "Docker", icon: "Docker" },
+    { name: "GitHub Actions", icon: "GitHub Actions" },
+    { name: "GCP", icon: "GCP" },
     { name: "Git", icon: "Git" },
-  ]
+  ],
 };
 
 export const projects: Project[] = [
@@ -62,8 +71,8 @@ export const projects: Project[] = [
     description: "AI-powered data entry platform that turns voice input into structured data",
     bullets: [
       "Built an AI-powered product that turns voice input into structured data, automating a previously manual workflow.",
-      "Designed an AI-driven workflow combining semantic search, deterministic matching, and LLM fallback.",
-      "Built the product end-to-end, including real-time interactions, validation, and AI-powered actions.",
+      "Designed a 4-tier matching pipeline (exact → phonetic → fuzzy → vector) with LLM fallback.",
+      "Implemented real-time workflows with TanStack Query, optimistic updates and validation-gated AI actions.",
     ],
     tech: [
       "TypeScript",
@@ -77,20 +86,21 @@ export const projects: Project[] = [
     featured: true,
     github: "https://github.com/ofekcofman98/v-and-x-project",
     videoEmbedUrl: "https://www.youtube.com/embed/C5Gj356zfqU",
+    liveTable: true,
     youtubeUrl: "https://youtu.be/C5Gj356zfqU",
     caseStudy: {
       problem:
         "Getting structured data into a dynamic table was a manual, previously by-hand process — someone had to read, interpret, and type each entry into the right fields.",
       approach: [
         "Turn spoken input into structured table data end-to-end, rather than just transcribing speech and leaving the user to file it in manually.",
-        "Layer three matching strategies so the system degrades gracefully: try deterministic matching first, fall back to semantic search, and use an LLM as the final fallback when neither resolves the input confidently.",
+        "Layer the matching so the system degrades gracefully: exact, phonetic and fuzzy matching first, then semantic search over locally hosted embeddings that work across Hebrew and English, with an LLM as the final fallback.",
         "Build the interaction loop — including validation and the resulting database actions — as real-time, so the person speaking can see and correct results immediately rather than after a batch step.",
       ],
       decisions: [
         "Deterministic-first, LLM-last matching keeps the common case fast and cheap, while still handling ambiguous input the rule-based layers can't.",
-        "TanStack Query for the data layer, on top of Next.js/React and Supabase — separating server-state caching from UI state.",
+        "AI-proposed table edits are written only after the user confirms them, using function calling with structured outputs.",
+      "TanStack Query for the data layer, on top of Next.js/React and Supabase — separating server-state caching from UI state.",
       ],
-      note: "This case study is a high-level summary based on the CV description of the project; a deeper architecture write-up may follow.",
     },
   },
   {
@@ -100,7 +110,7 @@ export const projects: Project[] = [
     bullets: [
       "Built an extensible multi-agent system with LLM-based routing and orchestration.",
       "Implemented isolated parallel agents with single, joint, and unrouted execution modes.",
-      "Built Claude Code workflows for agent scaffolding and verification, while evaluating AI-generated code for reliability.",
+      "Built custom Claude Code commands for agent scaffolding and pre-push verification.",
     ],
     tech: ["TypeScript", "Claude API", "Zod", "Vitest", "Claude Code"],
     featured: true,
@@ -118,24 +128,22 @@ export const projects: Project[] = [
         "Zod for schema validation at the boundaries between agents and between the router and the LLM's structured output — catching malformed responses before they propagate.",
         "Vitest for testing the routing and execution logic, since correctness here (an agent invoked when it shouldn't be, or not invoked when it should) is easy to get wrong silently.",
       ],
-      note: "This case study is a high-level summary based on the CV description of the project; a deeper architecture write-up may follow.",
     },
   },
   {
     title: "SQL Detective",
     slug: "sql-detective",
-    description: "Cross-Platform Client-Server Software System with ASP.NET Core and Unity",
+    description: "Interactive SQL learning game with a Unity client and an ASP.NET Core backend",
     bullets: [
-      "Designed and implemented a complex client-server software system in C#, utilizing REST API for seamless communication between the frontend and backend.",
-      "Built production-grade, cloud-integrated backend services for data access, session handling, and state synchronization, focusing on clean architecture, scalability, and clear separation of concerns.",
+      "Developed and deployed an end-to-end SQL learning platform with a Unity client and ASP.NET Core backend, enabling real-time query execution and validation.",
+      "Built the ASP.NET Core backend, with services for query validation, sessions and mission logic.",
+      "Designed a modular SQL query engine and dynamic mission system with complex state management.",
     ],
-    tech: ["C#", ".NET", "REST API", "Unity", "PostgreSQL"],
+    tech: ["C#", "ASP.NET Core", "Unity", "REST APIs", "PostgreSQL", "Docker"],
     featured: true,
     githubClient: "https://github.com/ofekcofman98/SQL-Detective-Game",
     githubBackend: "https://github.com/ofekcofman98/SQL-Detective-Backend",
     demo: null,
-    embedUrl: "https://itch.io/embed-upload/16346123?color=45281f",
-    gameUrl: "https://ofekcofman98.itch.io/sql-detective-real",
     youtubeUrl: "https://www.youtube.com/watch?v=9zejBFtsaI8",
     caseStudy: {
       problem:
@@ -146,74 +154,81 @@ export const projects: Project[] = [
         "Designed a modular query engine and a dynamic mission system, so new missions/queries can be added without reworking the core execution path.",
       ],
       decisions: [
-        "Cloud-integrated backend services for data access, session handling, and state synchronization — chosen for clean architecture, scalability, and separation of concerns over a simpler client-only prototype.",
+        "Dedicated backend services for query validation, session state and mission logic, instead of a simpler client-only game — so the rules live in one place and the client stays focused on presentation.",
         "PostgreSQL as the backing database, matching the SQL dialect players are actually practicing against.",
       ],
-      note: "This case study is a high-level summary based on the CV description of the project; a deeper architecture write-up may follow.",
     },
   },
   {
     title: "Event-Driven Data Platform",
-    description: "Distributed, event-driven microservices architecture for order processing.",
+    slug: "event-driven-data-platform",
+    description: "Event-driven order processing with Kafka and .NET services.",
     bullets: [
-      "Designed and implemented a distributed, event-driven Microservices architecture for order processing.",
-      "Leveraged Asynchronous messaging via RabbitMQ and Kafka to ensure system resilience and decoupling",
-      "Built a containerized environment using Docker and Docker Compose, ensuring high availability and clear separation of service boundaries.",
+      "Designed a distributed event-driven system using Kafka for decoupled, async communication between services.",
+      "Containerized services with Docker and orchestrated environments using Docker Compose.",
+      "Added unit tests (xUnit, Moq) to validate service behavior and event flows.",
     ],
-    tech: ["C#", ".NET", "RabbitMQ", "Kafka", "Docker", "Microservices"],
+    tech: ["C#", ".NET", "Kafka", "Docker", "xUnit", "Moq"],
     featured: false,
-    github: "https://github.com/ofekcofman98/EDA-commerce-platform",
-    demo: null,
-  },
-  {
-    title: "Leads Management",
-    description: "Full-stack application with backend routing system for assigning leads based on business rules.",
-    bullets: [
-      "Built backend routing system for assigning leads based on business rules, availability, and constraints",
-      "Built and maintained a client-side application using React and TypeScript, implementing forms, data views, and API integrations to support backend workflows",
-    ],
-    tech: ["Python", "React", "TypeScript", "PostgreSQL", "FastAPI"],
-    featured: false,
-    githubBackend: "https://github.com/kobt45/tb2-backend-ofek",
-    githubFrontend: "https://github.com/ofekcofman98/tb2-leads-frontend",
     demo: null,
   },
 ];
 
 export const education: Education[] = [
   {
+    id: "computer-science",
     degree: "Bachelor's Degree in Computer Science",
-    institution: "The Academic College of Tel-Aviv, Yaffo",
+    institution: "The Academic College of Tel Aviv-Yaffo",
     period: "2022 - 2025",
     description: "Relevant Coursework: Data Structures, Algorithms, C#, Design Patterns, Machine Learning, Event-Driven Architecture",
   },
   {
+    id: "wix-jumpstart",
     degree: "Jumpstart Tech Training Program",
     institution: "Wix",
     period: "2026",
     description: "Hands-on training program covering modern web development topics including: AI agent workflows, React component architecture, async JavaScript, API integration, state management, CI/CD and deployment.",
   },
-
+  {
+    id: "techtroop-bootcamp",
+    degree: "Full-Stack AI Bootcamp",
+    institution: "TechTroop, Elevation",
+    period: "2026",
+    description: "An intensive 3-month Full-Stack (MERN) Bootcamp covering React, Node.js, Express, MongoDB, OOP, REST APIs, Context Engineering, RAG, MCP, AI Agents, and Claude Code.",
+  },
 ];
 
 export const experience: Experience[] = [
   {
-    role: "Data Team Lead (Analytics & Automation)",
-    company: "Unit 8200",
-    period: "2017 - 2020",
+    id: "eye-level-ai",
+    role: "AI Full Stack Developer",
+    company: "Eye Level AI (practice-ai.co.il)",
+    period: "2026",
     bullets: [
-      "Led a team in the end-to-end design and deployment of mission-critical backend tools and high-scale analytical systems.",
-      "Developed Python-based data services, supporting real-time operations under high-pressure constraints.",
-      "Delivered a significant increase in intelligence output for national-scale missions by optimizing data processing pipelines and search algorithms.",
+      "Owned features end to end in a small team, from specification through Django APIs and React UI to production.",
+      "Integrated third-party services such as Calendly and Notion into an LLM-based WhatsApp assistant, using REST APIs, MCP and OAuth, with user approval before sensitive actions.",
+      "Reduced prompt-injection risk by enforcing permissions in code and passing only allowed fields to the model.",
+      "Delivered dark mode across the entire website using semantic color tokens, automated contrast tests and a CI check that blocks new hard-coded colors.",
+      "Built a Claude Code workflow: a failing test before each fix, then security and independent AI reviews before merge.",
     ],
   },
   {
+    id: "maccabi",
     role: "Data Analyst",
-    company: "Maccabi Health Care Services",
+    company: "Maccabi Healthcare Services",
     period: "2021 - 2022",
     bullets: [
-      "Built automated Python-based data pipelines using SQL, improving data quality and availability, and enabling KPI tracking for operational and managerial decision-making.",
-      "Designed dashboards and data workflows and integrations adopted by senior leadership and the Ministry of Health.",
+      "Developed and automated data pipelines using Python, SQL and Excel, improving data quality and enabling KPI-driven decisions by senior leadership and the Ministry of Health.",
+    ],
+  },
+  {
+    id: "unit-8200",
+    role: "Data Team Lead & Data Analyst",
+    company: "Unit 8200",
+    period: "2017 - 2020",
+    bullets: [
+      "Led a team building and optimizing large-scale data analysis and automation systems using SQL and Python.",
+      "Increased intelligence output for national-scale missions by optimizing data pipelines and search algorithms.",
     ],
   },
 ];

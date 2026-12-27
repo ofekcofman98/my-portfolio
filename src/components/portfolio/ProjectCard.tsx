@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Project } from "@/src/types/portfolio";
 import { Github, ExternalLink, Play, X, Youtube, FileText } from "lucide-react";
 import { fadeInUp } from "@/src/data/portfolio";
+import { LiveTable } from "./LiveTable";
 
 interface ProjectCardProps {
   project: Project;
@@ -79,8 +80,8 @@ export const ProjectCard = ({ project, isExpanded, onExpand, onCollapse }: Proje
   return (
     <motion.div
       variants={fadeInUp}
-      whileHover={!isExpanded ? { y: -10 } : {}}
-      className={`bg-surface-card rounded-lg border border-line-subtle hover:border-line-strong p-6 transition-all duration-300 flex flex-col ${isExpanded ? 'md:col-span-2 lg:col-span-3' : ''}`}
+      whileHover={!isExpanded && !project.liveTable ? { y: -10 } : {}}
+      className={`bg-surface-card rounded-lg border border-line-subtle hover:border-line-strong p-6 transition-all duration-300 flex flex-col ${isExpanded || project.liveTable ? 'md:col-span-2' : ''}`}
     >
       <div className="flex items-start justify-between mb-3">
         <h3 className="text-xl font-bold">{project.title}</h3>
@@ -96,85 +97,64 @@ export const ProjectCard = ({ project, isExpanded, onExpand, onCollapse }: Proje
       </div>
 
       {!isExpanded ? (
-        <>
-          <div className="flex-grow">
-            <ProjectSummary project={project} />
+        <div className={project.liveTable ? "grid lg:grid-cols-[2fr_3fr] gap-8 items-center" : "contents"}>
+          <div className="flex flex-col flex-grow min-w-0 h-full">
+            <div className="flex-grow">
+              <ProjectSummary project={project} />
+            </div>
+            <div className="flex gap-3 mt-auto flex-wrap">
+              {project.videoEmbedUrl && (
+                <button
+                  onClick={onExpand}
+                  aria-expanded={isExpanded}
+                  aria-controls={panelId}
+                  className="flex items-center gap-2 px-4 py-2 bg-[#FF0000] text-white rounded-lg hover:bg-[#CC0000] transition-all duration-300 text-sm font-semibold"
+                >
+                  <Play className="w-4 h-4" />
+                  Watch Demo
+                </button>
+              )}
+              {!project.videoEmbedUrl && project.youtubeUrl && (
+                <a
+                  href={project.youtubeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 px-4 py-2 bg-[#FF0000] text-white rounded-lg hover:bg-[#CC0000] transition-all duration-300 text-sm font-semibold"
+                >
+                  <Youtube className="w-4 h-4" />
+                  Watch Gameplay
+                </a>
+              )}
+              <GithubLinks project={project} />
+              {project.demo && (
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 px-4 py-2 bg-foreground text-background rounded-lg hover:opacity-90 transition-colors text-sm font-semibold"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  Watch Demo
+                </a>
+              )}
+              {project.slug && project.caseStudy && (
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="flex items-center gap-2 px-4 py-2 bg-surface-base rounded-lg hover:bg-surface-card transition-colors text-sm border border-line-subtle"
+                >
+                  <FileText className="w-4 h-4" />
+                  Case Study
+                </Link>
+              )}
+            </div>
           </div>
-          <div className="flex gap-3 mt-auto flex-wrap">
-            {project.embedUrl && (
-              <button
-                onClick={onExpand}
-                aria-expanded={isExpanded}
-                aria-controls={panelId}
-                className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-lg hover:from-purple-700 hover:to-blue-700 transition-all duration-300 text-sm font-semibold"
-              >
-                <Play className="w-4 h-4" />
-                Play Game
-              </button>
-            )}
-            {project.videoEmbedUrl && (
-              <button
-                onClick={onExpand}
-                aria-expanded={isExpanded}
-                aria-controls={panelId}
-                className="flex items-center gap-2 px-4 py-2 bg-[#FF0000] text-white rounded-lg hover:bg-[#CC0000] transition-all duration-300 text-sm font-semibold"
-              >
-                <Play className="w-4 h-4" />
-                Watch Demo
-              </button>
-            )}
-            {!project.videoEmbedUrl && project.youtubeUrl && (
-              <a
-                href={project.youtubeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2 bg-[#FF0000] text-white rounded-lg hover:bg-[#CC0000] transition-all duration-300 text-sm font-semibold"
-              >
-                <Youtube className="w-4 h-4" />
-                Watch Gameplay
-              </a>
-            )}
-            <GithubLinks project={project} />
-            {project.demo && (
-              <a
-                href={project.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2 bg-foreground text-background rounded-lg hover:opacity-90 transition-colors text-sm font-semibold"
-              >
-                <ExternalLink className="w-4 h-4" />
-                Watch Demo
-              </a>
-            )}
-            {project.slug && project.caseStudy && (
-              <Link
-                href={`/projects/${project.slug}`}
-                className="flex items-center gap-2 px-4 py-2 bg-surface-base rounded-lg hover:bg-surface-card transition-colors text-sm border border-line-subtle"
-              >
-                <FileText className="w-4 h-4" />
-                Case Study
-              </Link>
-            )}
-          </div>
-        </>
+          {project.liveTable && <LiveTable />}
+        </div>
       ) : (
         <div id={panelId} className="w-full">
           <div className="mb-4">
             <ProjectSummary project={project} />
           </div>
-          {project.embedUrl && (
-            <>
-              <div className="relative w-full bg-surface-base rounded-lg overflow-hidden border border-line-subtle" style={{ paddingBottom: '64.58%' }}>
-                <iframe
-                  src={project.embedUrl}
-                  className="absolute top-0 left-0 w-full h-full"
-                  allowFullScreen
-                  title={`${project.title} Game`}
-                />
-              </div>
-              <p className="text-xs text-muted mt-2">Available for PC only.</p>
-            </>
-          )}
           {project.videoEmbedUrl && (
             <div className="relative w-full bg-surface-base rounded-lg overflow-hidden border border-line-subtle" style={{ paddingBottom: '56.25%' }}>
               <iframe
@@ -187,17 +167,6 @@ export const ProjectCard = ({ project, isExpanded, onExpand, onCollapse }: Proje
             </div>
           )}
           <div className="flex gap-3 mt-4 flex-wrap">
-            {project.gameUrl && (
-              <a
-                href={project.gameUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2 bg-foreground text-background rounded-lg hover:opacity-90 transition-colors text-sm font-semibold"
-              >
-                <ExternalLink className="w-4 h-4" />
-                Play on itch.io
-              </a>
-            )}
             {project.youtubeUrl && (
               <a
                 href={project.youtubeUrl}

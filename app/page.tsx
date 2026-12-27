@@ -23,6 +23,7 @@ export default function Home() {
         icon="briefcase"
         background
         items={experience.map((exp) => ({
+          id: exp.id,
           heading: exp.role,
           subheading: exp.company,
           period: exp.period,
@@ -34,6 +35,7 @@ export default function Home() {
         title="Education"
         icon="education"
         items={education.map((edu) => ({
+          id: edu.id,
           heading: edu.degree,
           subheading: edu.institution,
           period: edu.period,

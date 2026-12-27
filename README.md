@@ -5,9 +5,11 @@ A modern, professional, and responsive one-page portfolio website built with Nex
 ## Features
 
 - **Hero Section**: Eye-catching introduction with call-to-action buttons
+- **Live Table**: Scripted illustration of VocalGrid's matching pipeline, inside its project card
+- **Search** (in Tech Stack): Finds work, projects and education by technology or topic (`src/data/search.ts`)
 - **About Me**: Professional bio and background
-- **Tech Stack**: Interactive grid showcasing skills and technologies
-- **Projects**: Featured projects (with a compact "more projects" row) and playable/demo links
+- **Tech Stack**: Clickable grid; each technology shows where it was used (`src/data/techEvidence.ts`)
+- **Projects**: Featured projects (with a compact "more projects" row) and demo links
 - **Experience & Education**: Shared timeline component
 - **Contact Section**: Easy access to social links and email
 - **Mobile Navigation**: Hamburger menu on small screens

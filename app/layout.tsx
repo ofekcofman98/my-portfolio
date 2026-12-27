@@ -4,7 +4,7 @@ import "./globals.css";
 const siteUrl = "https://ofek-cofman-portfolio.vercel.app";
 const title = "Ofek Cofman — AI & Full-Stack Developer";
 const description =
-  "AI & Full-Stack Developer building and shipping AI-powered products, workflows, and automations end-to-end. LLM agents, Claude/OpenAI APIs, React/Next.js, Node.js. Former Team Lead, Unit 8200.";
+  "AI & Full-Stack Developer building AI-powered products end to end with Python/Django, React and TypeScript. LLM agents, third-party integrations. Former data team lead, Unit 8200.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

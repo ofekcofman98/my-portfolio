@@ -27,7 +27,7 @@ export const Projects = () => {
           >
             Projects
           </motion.h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 gap-6">
             {featured.map((project) => (
               <ProjectCard
                 key={project.title}
@@ -56,38 +56,39 @@ export const Projects = () => {
                   if (project.githubFrontend) links.push({ url: project.githubFrontend, label: "Frontend" });
 
                   return (
-                    <motion.div
-                      key={project.title}
-                      variants={fadeInUp}
-                      className="bg-surface-raised rounded-lg border border-line-subtle p-5"
-                    >
-                      <h4 className="font-semibold mb-1">{project.title}</h4>
-                      <p className="text-muted text-sm mb-3">{project.description}</p>
-                      <div className="flex flex-wrap gap-2 mb-3">
-                        {project.tech.map((tech) => (
-                          <span
-                            key={tech}
-                            className="px-2 py-0.5 bg-surface-base rounded-full text-xs text-muted border border-line-subtle"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                      <div className="flex gap-3 flex-wrap">
-                        {links.map((link, index) => (
-                          <a
-                            key={index}
-                            href={link.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-1.5 text-sm text-muted hover:text-foreground transition-colors"
-                          >
-                            <Github className="w-4 h-4" />
-                            GitHub {link.label}
-                          </a>
-                        ))}
-                      </div>
-                    </motion.div>
+                    <div key={project.title} id={project.slug} className="scroll-mt-24">
+                      <motion.div
+                        variants={fadeInUp}
+                        className="h-full bg-surface-raised rounded-lg border border-line-subtle p-5"
+                      >
+                        <h4 className="font-semibold mb-1">{project.title}</h4>
+                        <p className="text-muted text-sm mb-3">{project.description}</p>
+                        <div className="flex flex-wrap gap-2 mb-3">
+                          {project.tech.map((tech) => (
+                            <span
+                              key={tech}
+                              className="px-2 py-0.5 bg-surface-base rounded-full text-xs text-muted border border-line-subtle"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                        <div className="flex gap-3 flex-wrap">
+                          {links.map((link, index) => (
+                            <a
+                              key={index}
+                              href={link.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex items-center gap-1.5 text-sm text-muted hover:text-foreground transition-colors"
+                            >
+                              <Github className="w-4 h-4" />
+                              GitHub {link.label}
+                            </a>
+                          ))}
+                        </div>
+                      </motion.div>
+                    </div>
                   );
                 })}
               </div>
